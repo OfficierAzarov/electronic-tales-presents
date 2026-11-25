@@ -1,0 +1,4 @@
+# Config Cloudflare Pages (utilisée par `wrangler pages dev` en local et au déploiement)
+name = "electronic-tales"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"

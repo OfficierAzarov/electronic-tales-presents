@@ -1,0 +1,16 @@
+fr:
+  date: 2023-12-01
+  date_label: Décembre 2023
+  title: Campagne de crowdfunding réussie 💸
+  link: https://www.ulule.com/micro-bootcamps/
+  location: Ulule
+  subtitle: Durant l'automne 2023, on a mené notre 1re grande campagne de collecte de fonds pour créer des micro-bootcamps au service des devs minorisé·e·s, et on a dépassé les 150 % de l'objectif initial.
+  description: "Grâce aux dons de 111 contributeurices, 3 micro-bootcamps verront le jour : un sur l'algorithmique, un sur le system design et un sur le craft. Plus d'infos sur [notre page Ulule](https://www.ulule.com/micro-bootcamps/)."
+en:
+  date: 2023-12-01
+  date_label: December 2023
+  title: Successful crowdfunding campaign 💸
+  link: https://www.ulule.com/micro-bootcamps/
+  location: Ulule
+  subtitle: During autumn 2023, we ran our first major fundraising campaign to create micro-bootcamps for marginalized devs, and we exceeded 150% of the initial goal.
+  description: "Thanks to donations from 111 contributors, 3 micro-bootcamps will be created: one on algorithms, one on system design, and one on software craftsmanship. More info on [our Ulule page](https://www.ulule.com/micro-bootcamps/)."

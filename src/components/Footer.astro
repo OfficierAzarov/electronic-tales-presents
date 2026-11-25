@@ -1,0 +1,27 @@
+---
+interface Props {
+  madeWith: string;
+  teamLabel: string;
+  settings: { contact_email: string; socials: { label: string; icon: string; url: string }[] };
+}
+const { madeWith, teamLabel, settings } = Astro.props;
+---
+
+<footer class="site-footer">
+  <a href="#team" class="footer-team">{teamLabel}</a>
+  <p>{madeWith}</p>
+  <ul>
+    <li>
+      <a href={`mailto:${settings.contact_email}`} aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+    </li>
+    {
+      settings.socials.map((s) => (
+        <li>
+          <a href={s.url} aria-label={s.label} target="_blank" rel="noopener noreferrer">
+            <i class={`fab fa-${s.icon}`} aria-hidden="true" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</footer>

@@ -1,0 +1,10 @@
+fr:
+  order: 5
+  photo: /images/team/azarov.png
+  name: Officier Azarov
+  role: Architecte technique et spirituel d'Electronic Tales
+en:
+  order: 5
+  photo: /images/team/azarov.png
+  name: Officier Azarov
+  role: Technical and spiritual architect of Electronic Tales

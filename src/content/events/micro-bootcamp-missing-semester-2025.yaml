@@ -1,0 +1,36 @@
+fr:
+  date: 2025-05-31
+  date_label: 31 mai & 1er juin 2025
+  title: Micro-bootcamp Missing Semester
+  link: https://www.helloasso.com/associations/electronic-tales/boutiques/micro-bootcamps
+  location: 10 h - 18 h -- Paris
+  subtitle: |-
+    Un week-end pour décoller en craft.\
+    A Paris.
+  description: |-
+    ★ 14 h de formation intensive\
+    ★ Design patterns 🧊\
+    ★ TDD 🧪\
+    ★ Clean code 🧹\
+    ★ Architecture hexagonale et autres joyeusetés 🧠\
+    ★ Tarif solidaire de 75 euros 🫂\
+    \
+    Retrouve tout le programme et réserve ta place sur [notre page HelloAsso](https://www.helloasso.com/associations/electronic-tales/boutiques/micro-bootcamps).
+en:
+  date: 2025-05-31
+  date_label: May 31 & June 1, 2025
+  title: Missing Semester Micro-bootcamp
+  link: https://www.helloasso.com/associations/electronic-tales/boutiques/micro-bootcamps
+  location: 10 AM - 6 PM -- Paris
+  subtitle: |-
+    A weekend to level up in software craftsmanship.\
+    In Paris.
+  description: |-
+    ★ 14 hours of intensive training\
+    ★ Design patterns 🧊\
+    ★ TDD 🧪\
+    ★ Clean code 🧹\
+    ★ Hexagonal architecture and other fun stuff 🧠\
+    ★ Solidarity price of 75 euros 🫂\
+    \
+    Find the full program and book your spot on [our HelloAsso page](https://www.helloasso.com/associations/electronic-tales/boutiques/micro-bootcamps).

@@ -18,46 +18,26 @@ _The repo you are on is the **presentation** site of the project : Electronic&nb
 
 ## Installation
 
-Electronic&nbsp;Tales Presents is built in React and Node.js. To run the site on your computer, you need to install `node` and `npm` (https://phoenixnap.com/kb/install-node-js-npm-on-windows).
+The site is built with [Astro](https://astro.build) and hosted for free on Cloudflare Pages. You need Node.js 22+.
 
-A project made in React and/or Node.js uses a lot of dependencies specific to these ecosystems. In order not to make things too heavy, we have not put the Electronic&nbsp;Tales dependencies in our repo. So you'll have to download them on your machine. Follow the guide!
-
-1. In your Terminal, put yourself in the folder where you want Electronic&nbsp;Tales to live (I promise, it always makes its bed in the morning and never puts empty milk cartons in the fridge!) Then clone the repo on your computer:
-
-``bash
+```bash
 git clone https://github.com/OfficierAzarov/electronic-tales-presents.git
-```
-
-2. You now have an electronic-tales-presents folder on your computer. Enter it and do a first time:
-
-``bash
+cd electronic-tales-presents
 npm install
+npm run dev
 ```
 
-This will install all the necessary dependencies for the Node.js (back-end) part of the project.
+The site opens on http://localhost:4321 (French on `/`, English on `/en/`).
 
-Next, go into the `client` folder and type&nbsp; again:
+### Editing content
 
-``bash
-npm install
-```
+All the content lives in `src/content/` as YAML files (one `fr:` and one `en:` key per file): events in `events/`, team members in `team/`, page texts in `pages/home.yaml`, socials in `settings/site.yaml`.
 
-This time, this will install all the necessary dependencies for the React (front-end) part of the project.
+Non-devs can edit everything from the back office at [electronictales.io/admin](https://www.electronictales.io/admin/) (Sveltia CMS, GitHub login). Each save is a commit on `main` and the site redeploys in about a minute.
 
-Close your Terminal to let it think for a second about the meaning of existence and reopen it.
-To start the back-end, go to the `electronic-tales-presents` folder and write
+### Newsletter signup
 
-``bash
-npm start
-```
-
-To start the front-end, go to the `electronic-tales-presents/client` folder and write
-
-``bash
-npm start
-``
-
-The Electronic&nbsp;Tales website opens in your browser!
+`functions/api/subscribe.ts` is a Cloudflare Pages Function that adds the email to Mailchimp (double opt-in). To try it locally, copy `.dev.vars.example` to `.dev.vars`, then `npm run build && npm run preview`.
 
 ## License
 
@@ -80,46 +60,26 @@ _Le repo sur lequel vous êtes est le site de **présentation** du projet : Elec
 
 ## Installation
 
-Electronic&nbsp;Tales Presents est construit en React et Node.js. Pour faire tourner le site sur votre ordinateur, vous devez installer `node` et `npm` (https://phoenixnap.com/kb/install-node-js-npm-on-windows).
-
-Un projet fait en React et/ou Node.js utilise un tas de dépendances propres à ces écosystèmes. Afin de ne pas alourdir les choses, nous n'avons pas mis les dépendances d'Electronic&nbsp;Tales dans notre repo. Il va donc falloir les télécharger sur votre machine. Suivez le guide&nbsp;!
-
-1. Dans votre Terminal, mettez-vous dans le dossier où vous souhaitez qu'Electronic&nbsp;Tales vive (promis, il fait toujours son lit le matin et ne remet jamais les cartons de lait vides dans le frigo !). Clonez ensuite le repo sur votre ordinateur :
+Le site est fait avec [Astro](https://astro.build) et hébergé gratuitement sur Cloudflare Pages. Il faut Node.js 22+.
 
 ```bash
 git clone https://github.com/OfficierAzarov/electronic-tales-presents.git
-```
-
-2. Vous avez maintenant un dossier `electronic-tales-presents` sur votre ordinateur. Entrez-y et faites une première fois&nbsp;:
-
-```bash
+cd electronic-tales-presents
 npm install
+npm run dev
 ```
 
-Ceci aura pour effet d'installer toutes les dépendances nécessaires à la partie Node.js (back-end) du projet.
+Le site s'ouvre sur http://localhost:4321 (français sur `/`, anglais sur `/en/`).
 
-Ensuite, entrez dans le dossier `client` et tapez à nouveau&nbsp;:
+### Modifier le contenu
 
-```bash
-npm install
-```
+Tout le contenu est dans `src/content/` en YAML (une clé `fr:` et une clé `en:` par fichier) : les événements dans `events/`, l'équipe dans `team/`, les textes dans `pages/home.yaml`, les réseaux sociaux dans `settings/site.yaml`.
 
-Cette fois, ceci aura pour effet d'installer toutes les dépendances nécessaires à la partie React (front-end) du projet.
+Sans toucher au code, on peut tout éditer depuis le back office [electronictales.io/admin](https://www.electronictales.io/admin/) (Sveltia CMS, connexion GitHub). Chaque enregistrement crée un commit sur `main` et le site se redéploie en une minute environ.
 
-Fermez votre Terminal pour le laisser réfléchir une seconde au sens de l'existence et rouvrez-le.
-Pour démarrer le back-end, allez dans le dossier `electronic-tales-presents` et écrivez&nbsp;:
+### Inscription newsletter
 
-```bash
-npm start
-```
-
-Pour démarrer le front-end, allez dans le dossier `electronic-tales-presents/client` et écrivez&nbsp;:
-
-```bash
-npm start
-```
-
-Le site d'Electronic&nbsp;Tales s'ouvre dans votre navigateur&nbsp;!
+`functions/api/subscribe.ts` est une Cloudflare Pages Function qui inscrit l'email sur Mailchimp (double opt-in). Pour la tester en local : copier `.dev.vars.example` en `.dev.vars`, puis `npm run build && npm run preview`.
 
 ## License
 

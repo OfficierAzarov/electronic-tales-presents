@@ -1,0 +1,212 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import { loadHome, type Lang } from '../lib/content';
+import { md, mdi } from '../lib/markdown';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t, events, team, settings } = await loadHome(lang);
+
+// Les icônes et les liens "principe -> outils" du bloc Concept sont fixés dans le code ;
+// seuls les textes sont éditables dans le back office.
+const principles = [
+  { icon: 'community', mobile: 'community-mobile', lights: [1] },
+  { icon: 'weight', mobile: 'weight', lights: [0, 2] },
+  { icon: 'geek', mobile: 'geek-mobile', lights: [3] },
+  { icon: 'stairs', mobile: 'stairs', lights: [0, 1, 2, 3] },
+].map((p, i) => ({ ...p, text: t.concept.principles[i] }));
+const toolbox = ['tea.png', 'chatcolor.png', 'learning.png', 'gameboy.png'].map((icon, i) => ({
+  icon,
+  text: t.concept.toolbox[i],
+}));
+
+const description =
+  lang === 'fr'
+    ? "Electronic Tales est une communauté d'apprentissage pour les devs qui n'ont pas de diplôme d'ingé, ne démontent pas des ordis tous les week-ends et n'ont pas commencé à coder à 5 ans."
+    : "Electronic Tales is a social learning platform for devs who don't have an engineer's degree, don't disassemble computers every weekend and didn't start coding when they were 5.";
+---
+
+<Base lang={lang} description={description}>
+  <Nav lang={lang} t={t.nav} />
+  <div class="skyline"><img src="/images/eltaskyline.svg" alt="" aria-hidden="true" /></div>
+
+  <main>
+    <!-- Présentation -->
+    <section id="presentation" class="section">
+      <h1>{t.presentation.title}</h1>
+      <ul>{t.presentation.questions.map((q) => <li>{q}</li>)}</ul>
+      <div class="presentation-cta">
+        <a href="#why" class="button-design">{t.presentation.button}</a>
+      </div>
+    </section>
+
+    <!-- Pourquoi -->
+    <section id="why" class="section alt">
+      <div class="why-grid">
+        <div>
+          <h2 data-reveal>{t.why.title}</h2>
+          <ul class="why-bullets">
+            {
+              t.why.bullets.map((b) => (
+                <li data-reveal>
+                  {b.emoji && <span class="emoji" aria-hidden="true">{b.emoji}</span>}
+                  {b.text}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        {
+          t.why.youtube_id && (
+            <div class="video" data-reveal>
+              <iframe
+                title="Teaser Electronic Tales"
+                src={`https://www.youtube-nocookie.com/embed/${t.why.youtube_id}`}
+                loading="lazy"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              />
+            </div>
+          )
+        }
+      </div>
+      <div class="section-cta"><a href="#concept" class="button-design">{t.why.button}</a></div>
+    </section>
+
+    <!-- Concept -->
+    <section id="concept" class="section">
+      <div class="concept-header">
+        <h2 data-reveal set:html={mdi(t.concept.title)} />
+        <h3 data-reveal set:html={mdi(t.concept.subtitle)} />
+        <p class="concept-intro" data-reveal set:html={mdi(t.concept.intro)} />
+      </div>
+      <div class="concept-grid">
+        <div class="principles">
+          <h4 class="neon-flicker">{t.concept.principles_title}</h4>
+          <ul>
+            {
+              principles.map((p) => (
+                <li data-lights={p.lights.join(',')} tabindex="0" data-reveal>
+                  <picture>
+                    <source media="(max-width: 768px)" srcset={`/images/icons/${p.mobile}.svg`} />
+                    <img src={`/images/icons/${p.icon}.svg`} alt="" width="48" height="48" />
+                  </picture>
+                  <p>{p.text}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="toolbox">
+          <h4 class="neon-flicker">{t.concept.toolbox_title}</h4>
+          <ul>
+            {
+              toolbox.map((tool) => (
+                <li data-reveal>
+                  <img src={`/images/icons/${tool.icon}`} alt="" width="32" height="32" />
+                  <p>{tool.text}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="section-cta"><a href="#programme" class="button-design">{t.concept.button}</a></div>
+    </section>
+
+    <!-- Programme -->
+    <section id="programme" class="section alt">
+      <h2>{t.programme.title}</h2>
+      <div class="events">
+        {
+          events.map((e) => (
+            <article class="event" data-reveal>
+              <h3>
+                {e.date_label} —{' '}
+                {e.link ? (
+                  <a href={e.link} target="_blank" rel="noopener noreferrer" set:html={mdi(e.title)} />
+                ) : (
+                  <span set:html={mdi(e.title)} />
+                )}
+              </h3>
+              {e.location && <p class="infos">📍 {e.location}</p>}
+              {e.subtitle && <div class="subtitle" set:html={md(e.subtitle)} />}
+              {e.description && <div class="description" set:html={md(e.description)} />}
+            </article>
+          ))
+        }
+      </div>
+      <div class="section-cta"><a href="#signup" class="button-design">{t.programme.button}</a></div>
+    </section>
+
+    <!-- Inscription -->
+    <section id="signup" class="section">
+      <h2 data-reveal>{t.signup.title}</h2>
+      <p>{t.signup.prompt}</p>
+      <form
+        class="subscribe"
+        data-messages={JSON.stringify(t.signup.messages)}
+        action="/api/subscribe"
+        method="post"
+      >
+        <label for="email" class="visually-hidden">Email</label>
+        <input type="email" id="email" name="email" required placeholder={t.signup.placeholder} autocomplete="email" />
+        <button type="submit" class="button-design">{t.signup.button}</button>
+        <p class="notification" role="status" aria-live="polite" hidden></p>
+      </form>
+      <p class="wait-a-minute"><a href="#signup-steps">{t.signup.wait_a_minute}</a></p>
+
+      <ol id="signup-steps" class="steps">
+        {
+          t.signup.steps.map((step, i) => (
+            <li class="step" data-reveal>
+              <span class="step-number shine-bright" aria-hidden="true">{i + 1}</span>
+              <div set:html={md(step)} />
+              {i === t.signup.steps.length - 1 && (
+                <div class="step-final">
+                  <p set:html={mdi(t.signup.gratitude)} />
+                  <img src="/images/grateful.gif" alt="" loading="lazy" />
+                  <p>{t.signup.question}</p>
+                  <p set:html={mdi(t.signup.back_to_form)} />
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Équipe -->
+    <section id="team" class="section alt">
+      <h2>{t.team.title}</h2>
+      <div class="team-wheel" style={`--count: ${team.length}`}>
+        <div class="team-ring">
+          {
+            team.map((m, i) => (
+              <div class="team-member" style={`--i: ${i}`}>
+                <div class="team-photo">
+                  <img src={m.photo} alt={m.name} loading="lazy" />
+                </div>
+                <div class="team-text">
+                  <h3 class="glow">{m.name}</h3>
+                  <div set:html={mdi(m.role)} />
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="section-cta"><a href="#signup" class="button-design">{t.nav.cta}</a></div>
+    </section>
+  </main>
+
+  <Footer madeWith={t.footer.made_with} teamLabel={t.team.title} settings={settings} />
+
+  <script>
+    import '../scripts/main.ts';
+  </script>
+</Base>

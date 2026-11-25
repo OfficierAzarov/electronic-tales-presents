@@ -1,0 +1,17 @@
+contact_email: contact@electronictales.io
+socials:
+  - label: Instagram
+    icon: instagram
+    url: https://www.instagram.com/electronictales.io/
+  - label: Twitter
+    icon: twitter
+    url: https://twitter.com/ElectronicTales
+  - label: Facebook
+    icon: facebook
+    url: https://www.facebook.com/Electronic-Tales-100499265012350
+  - label: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/company/34911130
+  - label: GitHub
+    icon: github
+    url: https://github.com/OfficierAzarov/electronic-tales-presents

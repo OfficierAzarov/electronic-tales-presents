@@ -1,0 +1,30 @@
+---
+import { homeUrl, type Lang } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  t: { why: string; concept: string; programme: string; signup: string; team: string; cta: string };
+}
+const { lang, t } = Astro.props;
+const links = [
+  ['why', t.why],
+  ['concept', t.concept],
+  ['programme', t.programme],
+  ['signup', t.signup],
+] as const;
+---
+
+<nav class="site-nav">
+  <a href={homeUrl(lang)} class="logo">
+    <img src="/images/logo-transparent.png" alt="Electronic Tales" width="400" height="76" />
+  </a>
+  <ul class="nav-links">
+    {links.map(([id, label]) => <li><a href={`#${id}`} data-section-link={id}>{label}</a></li>)}
+  </ul>
+  <div class="lang-switch" aria-label={lang === 'fr' ? 'Langue' : 'Language'}>
+    <a href="/" lang="fr" aria-current={lang === 'fr' ? 'page' : undefined} data-keep-hash>fr</a>
+    <span aria-hidden="true">|</span>
+    <a href="/en/" lang="en" aria-current={lang === 'en' ? 'page' : undefined} data-keep-hash>en</a>
+  </div>
+  <a href="#signup" class="button-design nav-cta">{t.cta}</a>
+</nav>

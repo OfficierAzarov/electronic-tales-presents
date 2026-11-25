@@ -1,0 +1,3 @@
+# Copier en .dev.vars pour tester l'inscription en local avec `npm run preview`
+MAILCHIMP_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-us19
+LIST_ID=xxxxxxxxxx

@@ -1,27 +1,27 @@
 {
-  "name": "electronic-tales-api",
-  "version": "1.0.0",
-  "description": "API for Mailchimp submission",
-  "main": "server.js",
+  "name": "electronic-tales",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
   "scripts": {
-    "start": "node server.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "heroku-postbuild": "cd client && npm install && npm run build"
-  },
-  "author": "Officier Azarov",
-  "license": "ISC",
-  "dependencies": {
-    "dotenv": "^8.2.0",
-    "express": "^4.21.2",
-    "mailchimp-api-v3": "^1.13.1",
-    "react-responsive": "^8.0.3",
-    "react-reveal": "^1.2.2"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler pages dev dist",
+    "check": "astro check"
   },
   "engines": {
-    "node": ">= 14.0.0"
+    "node": ">=22"
+  },
+  "dependencies": {
+    "astro": "^7.4.13",
+    "marked": "^18.3.0"
   },
   "devDependencies": {
-    "eslint": "^6.8.0",
-    "eslint-plugin-jam3": "^0.2.3"
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261125.1",
+    "turndown": "^7.2.5",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.168.0",
+    "yaml": "^2.9.1"
   }
 }

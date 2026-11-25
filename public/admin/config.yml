@@ -1,0 +1,294 @@
+# Back office Electronic Tales (Sveltia CMS)
+# Chaque enregistrement crée un commit sur `main`, puis Cloudflare Pages redéploie le site (~1 min).
+# Doc : https://github.com/sveltia/sveltia-cms
+
+backend:
+  name: github
+  repo: OfficierAzarov/electronic-tales-presents
+  branch: main
+  # Connexion "Sign in with GitHub" : déployer https://github.com/sveltia/sveltia-cms-auth
+  # sur Cloudflare Workers puis décommenter la ligne ci-dessous avec son URL.
+  # Sans ça, on peut se connecter avec un token GitHub (bouton "Sign In Using Access Token").
+  # base_url: https://sveltia-cms-auth.<ton-compte>.workers.dev
+  commit_messages:
+    create: 'content: ajoute {{collection}} « {{slug}} »'
+    update: 'content: modifie {{collection}} « {{slug}} »'
+    delete: 'content: supprime {{collection}} « {{slug}} »'
+    uploadMedia: 'content: ajoute le média « {{path}} »'
+    deleteMedia: 'content: supprime le média « {{path}} »'
+
+site_url: https://www.electronictales.io
+display_url: https://www.electronictales.io
+logo:
+  src: /images/logo-transparent.png
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+i18n:
+  # Un seul fichier par entrée, avec une clé `fr:` et une clé `en:`
+  structure: single_file
+  locales: [fr, en]
+  default_locale: fr
+
+collections:
+  # ------------------------------------------------------------------
+  - name: events
+    label: Programme
+    label_singular: Événement
+    description: Les événements affichés dans la section Programme, du plus récent au plus ancien (triés par date).
+    folder: src/content/events
+    format: yaml
+    extension: yaml
+    create: true
+    delete: true
+    i18n: true
+    identifier_field: title
+    slug: '{{slug}}'
+    summary: '{{date_label}} — {{title}}'
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    editor:
+      preview: false
+    fields:
+      - name: date
+        label: Date (sert au tri)
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+        i18n: duplicate
+      - name: date_label
+        label: Date affichée
+        hint: 'Ex. « 31 mai & 1er juin 2025 »'
+        widget: string
+        i18n: true
+      - name: title
+        label: Titre
+        widget: string
+        i18n: true
+      - name: link
+        label: Lien du titre (billetterie, page HelloAsso…)
+        widget: string
+        required: false
+        i18n: true
+      - name: location
+        label: Lieu et horaires
+        hint: 'Ex. « 10 h - 18 h -- Paris » (le 📍 est ajouté automatiquement)'
+        widget: string
+        required: false
+        i18n: true
+      - name: subtitle
+        label: Accroche (en italique)
+        widget: markdown
+        required: false
+        i18n: true
+      - name: description
+        label: Description
+        widget: markdown
+        required: false
+        i18n: true
+
+  # ------------------------------------------------------------------
+  - name: team
+    label: Équipe
+    label_singular: Membre
+    folder: src/content/team
+    format: yaml
+    extension: yaml
+    create: true
+    delete: true
+    i18n: true
+    identifier_field: name
+    summary: '{{order}}. {{name}}'
+    sortable_fields:
+      fields: [order, name]
+      default:
+        field: order
+        direction: ascending
+    editor:
+      preview: false
+    fields:
+      - name: name
+        label: Nom
+        widget: string
+        i18n: duplicate
+      - name: role
+        label: Description
+        widget: string
+        i18n: true
+      - name: photo
+        label: Photo (carrée)
+        widget: image
+        i18n: duplicate
+      - name: order
+        label: Position dans le cercle
+        widget: number
+        value_type: int
+        default: 99
+        i18n: duplicate
+
+  # ------------------------------------------------------------------
+  - name: pages
+    label: Textes du site
+    i18n: true
+    editor:
+      preview: false
+    files:
+      - name: home
+        label: Page d'accueil
+        file: src/content/pages/home.yaml
+        format: yaml
+        i18n: true
+        fields:
+          - name: nav
+            label: Menu
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - { name: why, label: Lien « Pourquoi », widget: string, i18n: true }
+              - { name: concept, label: Lien « Comment », widget: string, i18n: true }
+              - { name: programme, label: Lien « Programme », widget: string, i18n: true }
+              - { name: signup, label: Lien « Nous rejoindre », widget: string, i18n: true }
+              - { name: team, label: Lien « Team » (pied de page), widget: string, i18n: true }
+              - { name: cta, label: Bouton d'appel à l'action, widget: string, i18n: true }
+
+          - name: presentation
+            label: 1. Présentation
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - { name: title, label: Titre, widget: string, i18n: true }
+              - name: questions
+                label: Questions (apparaissent une à une)
+                widget: list
+                i18n: true
+                field: { name: question, label: Question, widget: string }
+              - { name: button, label: Bouton, widget: string, i18n: true }
+
+          - name: why
+            label: 2. Pourquoi
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - { name: title, label: Titre, widget: string, i18n: true }
+              - name: bullets
+                label: Points
+                widget: list
+                i18n: true
+                fields:
+                  - { name: emoji, label: Emoji, widget: string, required: false }
+                  - { name: text, label: Texte, widget: text }
+              - name: youtube_id
+                label: ID de la vidéo YouTube
+                hint: 'La partie après « watch?v= » dans l''URL YouTube'
+                widget: string
+                required: false
+                i18n: true
+              - { name: button, label: Bouton, widget: string, i18n: true }
+
+          - name: concept
+            label: 3. Concept
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - { name: title, label: Titre, widget: string, i18n: true, hint: 'Markdown en ligne : *italique*, ~~barré~~' }
+              - { name: subtitle, label: Sous-titre, widget: string, i18n: true }
+              - { name: intro, label: Introduction, widget: text, i18n: true }
+              - { name: principles_title, label: Titre « Principes » (mobile), widget: string, i18n: true }
+              - name: principles
+                label: Principes (4, les icônes sont fixes)
+                widget: list
+                min: 4
+                max: 4
+                i18n: true
+                field: { name: text, label: Texte, widget: string }
+              - { name: toolbox_title, label: Titre « Toolbox » (mobile), widget: string, i18n: true }
+              - name: toolbox
+                label: Toolbox (4, les icônes sont fixes)
+                widget: list
+                min: 4
+                max: 4
+                i18n: true
+                field: { name: text, label: Texte, widget: string }
+              - { name: button, label: Bouton, widget: string, i18n: true }
+
+          - name: programme
+            label: 4. Programme
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - { name: title, label: Titre, widget: string, i18n: true }
+              - { name: button, label: Bouton, widget: string, i18n: true }
+
+          - name: signup
+            label: 5. Inscription
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - { name: title, label: Titre, widget: string, i18n: true }
+              - { name: prompt, label: Consigne, widget: string, i18n: true }
+              - { name: placeholder, label: Exemple dans le champ email, widget: string, i18n: true }
+              - { name: button, label: Bouton, widget: string, i18n: true }
+              - { name: wait_a_minute, label: Lien « Minute papillon », widget: string, i18n: true }
+              - name: steps
+                label: Étapes
+                widget: list
+                i18n: true
+                field: { name: step, label: Étape, widget: markdown }
+              - { name: gratitude, label: Remerciement (dernière étape), widget: string, i18n: true }
+              - { name: question, label: Question finale, widget: string, i18n: true }
+              - { name: back_to_form, label: Lien retour au formulaire, widget: string, i18n: true, hint: 'Markdown : [texte du lien](#signup)' }
+              - name: messages
+                label: Messages après envoi du formulaire
+                widget: object
+                i18n: true
+                fields:
+                  - { name: success, label: Succès, widget: text, i18n: true }
+                  - { name: already_member, label: Déjà inscrit·e, widget: string, i18n: true }
+                  - { name: invalid_email, label: Email invalide, widget: string, i18n: true }
+                  - { name: server_error, label: Erreur serveur, widget: string, i18n: true }
+
+          - name: team
+            label: 6. Équipe
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - { name: title, label: Titre, widget: string, i18n: true }
+
+          - name: footer
+            label: Pied de page
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - { name: made_with, label: Signature, widget: string, i18n: true }
+
+  # ------------------------------------------------------------------
+  - name: settings
+    label: Réglages
+    editor:
+      preview: false
+    files:
+      - name: site
+        label: Contact et réseaux sociaux
+        file: src/content/settings/site.yaml
+        format: yaml
+        fields:
+          - { name: contact_email, label: Email de contact, widget: string }
+          - name: socials
+            label: Réseaux sociaux
+            widget: list
+            summary: '{{label}}'
+            fields:
+              - { name: label, label: Nom, widget: string }
+              - { name: icon, label: Icône Font Awesome, widget: string, hint: 'ex. instagram, linkedin, mastodon, bluesky' }
+              - { name: url, label: URL, widget: string }

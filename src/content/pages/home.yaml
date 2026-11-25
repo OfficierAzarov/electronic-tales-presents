@@ -1,0 +1,146 @@
+fr:
+  nav:
+    why: Pourquoi ?
+    concept: Comment ?
+    programme: Programme
+    signup: Nous rejoindre
+    team: La Team
+    cta: Je participe !
+  presentation:
+    title: Développeur·euse, il t'est déjà arrivé d'avoir des difficultés pour...
+    questions:
+      - Te sentir légitime dans le monde de la tech ?
+      - Évaluer ton niveau réel ?
+      - Exprimer tes insécurités au travail ?
+      - Te motiver pour continuer à monter en compétences ?
+    button: Grumpf, oui !
+  why:
+    title: Dégommons le syndrome de l'imposteur ensemble !
+    bullets:
+      - emoji: ☁️
+        text: Pour les développeurs·euses qui n'ont pas suivi un cursus d'ingénieur, ne démontent pas des ordinateurs tous les week-ends et n'ont pas commencé à coder à 5 ans
+      - emoji: 🌈
+        text: Fabriquée avec amour par des devs féministes, queers, inclusifs·ves et autres personnes fucking bienveillant·e·s
+    youtube_id: i4N0fzPftos
+    button: Youpi, dites-m'en plus !
+  concept:
+    title: À Electronic Tales, on veut rendre la computer culture *human readable*.
+    subtitle: C'est-à-dire accessible à tous·tes.
+    intro: Pour cela, on s'est assis·e·s, ~~on a mangé des tartines au beurre demi-sel,~~ on a réflechi, on a défini des axes (et ourdi des concepts).
+    principles_title: Nos principes
+    principles:
+      - Fabriquer un safe-space d'entraide et de bienveillance entre devs
+      - Aider les devs à muscler leurs savoirs en software et hardware
+      - Analyser et décrypter les codes de la culture geek
+      - Motiver les devs à continuer à apprendre en parallèle de leur job
+    toolbox_title: Notre toolbox
+    toolbox:
+      - Cours du soir et workshops, en ligne et en vrai
+      - Un Slack avec plusieurs centaines de membres bienveillants
+      - Micro-learning, storytelling, sandbox - pour apprendre partout sans ZzzZ
+      - Des contenus cool dans ta boîte mail
+    button: Super ! Et concrètement ?
+  programme:
+    title: Programme
+    button: Okay, je veux en être !
+  signup:
+    title: Hypée ?
+    prompt: Écris ton email là.
+    placeholder: yeah.sure@mytrashbox.io
+    button: Je participe !
+    wait_a_minute: Minute, papillon ! Qu'est-ce qui m'arrive si je vous file mon mail ?
+    steps:
+      - Tu reçois un email te donnant accès à notre Slack, *the* safe space où les devs échangent en toute bienveillance. De plus, tu es inscrit·e à notre newsletter, une pimpante infolettre déjà saluée par le monde de la Tech pour ses contenus.
+      - Electronic Tales est une communauté faite pour et par les devs. Tu deviens donc un·e membre à part entière du pool de co-créateurs·trices d'Electronic Tales... de l'équipe, quoi ! Ce qui signifie que tu peux, si tu le souhaites, t'identitifer en tant que membre de la team sur LinkedIn et compagnie.
+      - |-
+        N'aie pas peur !\
+        \
+        En vrai, nous n'allons pas te demander de rédiger une série d'articles bouleversants de profondeur sur le z-index en css ou de recoder [impots.gouv](https://www.impots.gouv.fr/portail/) en dark theme.\
+        \
+        Tu vas voir, c'est tout simple !
+      - "À intervalles réguliers (mais pas trop rapprochés), nous t'écrirons pour te poser des questions de la plus haute importance (ex : quel design tu préfères, quels sujets t'intéressent...). Y répondre ne te prendra jamais plus de 5 minutes. Et si tu n'es pas inspiré·e, tu as le droit de nous écrire pour dire que nos questions sont nulles (ou juste de ne pas répondre)."
+    gratitude: Tu as notre reconnaissance éternelle.
+    question: Alors, prêt·e pour l'aventure ?
+    back_to_form: Si oui, [retourne au formulaire](#signup) et laisse-nous ton email !
+    messages:
+      success: Merci ! Les lutins de l'équipe de dév viennent de t'envoyer un courriel pour confirmer ton inscription. À tout de suite dans ta boîte mail !
+      already_member: Ton adresse mail est déjà inscrite !
+      invalid_email: Oops... Il semblerait qu'une erreur ait frappé ! Es-tu sûr·e de ton adresse mail ?
+      server_error: Oops... Quelque chose s'est mal passé côté serveur. Réessaie ou contacte-nous.
+  team:
+    title: La Team
+  footer:
+    made_with: Made with ❤ by Electronic Tales Team
+en:
+  nav:
+    why: Why?
+    concept: How?
+    programme: Programme
+    signup: Join us
+    team: Team
+    cta: I'm in!
+  presentation:
+    title: As a developer, have you ever found it difficult to...
+    questions:
+      - Feel legitimate in the tech world?
+      - Assess your real level?
+      - Express your insecurities at work?
+      - Get motivated to keep developing your skills?
+    button: Grumpf, yes!
+  why:
+    title: Let's smash the impostor syndrome together!
+    bullets:
+      - emoji: ☁️
+        text: For the developers with no engineering degree, who don't take computers to pieces every weekend and didn't start coding when they were 5
+      - emoji: 🌈
+        text: Made with love by feminist, queer, inclusive devs and other fucking friendly people
+    youtube_id: VKng_oWILQI
+    button: Yay! Tell me more!
+  concept:
+    title: At Electronic Tales we want to make computer culture human readable.
+    subtitle: i.e. within the reach of everyone.
+    intro: To do so, we sat, ~~ate toasts with slightly salted butter,~~ we thought, we sketched out main lines (and hatched concepts).
+    principles_title: Our concepts
+    principles:
+      - Building a safe space for peer support between devs
+      - Helping devs to strengthen their software and hardware skills
+      - Analysing and deciphering the geek culture codes
+      - Motivating devs to keep learning alongside their job
+    toolbox_title: Our toolbox
+    toolbox:
+      - Evening classes and workshops, online and in real
+      - A Slack with hundreds of friendly members
+      - Micro-learning, storytelling, sandbox – to learn everywhere without ZzzZ
+      - Cool contents in your mail box
+    button: Great! And in practice?
+  programme:
+    title: Programme
+    button: Okay, I want to be a part of it!
+  signup:
+    title: Hyped?
+    prompt: Write your email here.
+    placeholder: yeah.sure@mytrashbox.io
+    button: I'm in!
+    wait_a_minute: Wait a sec... What will happen to me if I give you my email?
+    steps:
+      - You receive an email giving you a link to our Slack, the safe space where devs communicate in a kindly way. Also, you are subscribed to our newsletter, a dashing missive already praised by the Tech world for its contents.
+      - You become a member of the Electronic Tales co-creators' pool... in other words, a member of the Team! It means that you can, if you wish so, add Electronic Tales as work experience on LinkedIn &Co.
+      - |-
+        Fear not!\
+        \
+        Actually, we are not going to ask you to write a series of astoundingly deep articles about z-index in CSS or to code a dark-theme for [irs.gov](https://www.irs.gov/).\
+        \
+        You will see, it is very simple!
+      - On a regular basis, but not too often, we will write you to ask you some questions of the utmost importance (e.g. which one of these designs do you prefer, which topics would interest you, etc.). Answering it will never take you more than five minutes. And if you feel a lack of inspiration, you can write us to tell us our questions are stupid (or you can just not answer at all).
+    gratitude: We will owe you eternal gratitude.
+    question: So, ready to go?
+    back_to_form: If so, [go back to form](#signup) and drop us your email!
+    messages:
+      success: Thank you ! Dev team's elves just sent you an email to confirm your subscription. Please check your mailbox !
+      already_member: Your email address is already subscribed!
+      invalid_email: Oops... Looks like something went wrong ! Could you double-check your email address ?
+      server_error: Oops... Something went wrong on the server side. Try again or contact us.
+  team:
+    title: Team
+  footer:
+    made_with: Made with ❤ by Electronic Tales Team

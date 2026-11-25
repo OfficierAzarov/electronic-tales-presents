@@ -1,0 +1,10 @@
+fr:
+  order: 4
+  photo: /images/team/partenko.png
+  name: Partenko
+  role: Notre indémontable caution hardware
+en:
+  order: 4
+  photo: /images/team/partenko.png
+  name: Partenko
+  role: Our shatter-proof hardware backing

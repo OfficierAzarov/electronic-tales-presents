@@ -1,0 +1,22 @@
+fr:
+  date: 2022-10-01
+  date_label: Automne 2022
+  title: "Newsletter #0"
+  link: https://electronictales.substack.com/p/newsletter-0?sd=pf.
+  location: Les interwebs mondiaux
+  subtitle: Electronic Tales se lance dans le game des newsletters
+  description: |-
+    Ce mois-ci, on parle Hacktoberfest, réseau social en Unix et création d'un mini-jeu vidéo en Javascript vanille 🧋\
+    \
+    Et c'est dispo [ici](https://electronictales.substack.com/p/newsletter-0?sd=pf.).
+en:
+  date: 2022-10-01
+  date_label: Autumn 2022
+  title: "Newsletter #0"
+  link: https://electronictales.substack.com/p/newsletter-0?sd=pf.
+  location: Worldwide Internets
+  subtitle: Electronic Tales is entering the newsletter game
+  description: |-
+    This month, we're talking Hacktoberfest, a social network in Unix, and creating a mini-video game in plain JavaScript 🧋\
+    \
+    And it's available [here](https://electronictales.substack.com/p/newsletter-0?sd=pf.).

@@ -1,0 +1,10 @@
+fr:
+  order: 1
+  photo: /images/team/handpoint.png
+  name: Toi
+  role: Mais oui, parfaitement.
+en:
+  order: 1
+  photo: /images/team/handpoint.png
+  name: You
+  role: Yes, you.
