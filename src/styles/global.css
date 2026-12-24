@@ -13,6 +13,9 @@
   --muted: #b4b2b2;
   --pink: #ff4093;
   --pink-hover: #ea1e76cb;
+  /* Rose des boutons : assez foncé pour du texte blanc (contraste ≥ 4,5:1) */
+  --pink-button: #d6236f;
+  --pink-button-hover: #b51a5c;
   --sky-top: #0e4654;
   --sky-bottom: #5b919e;
   --cyan-glow: 0 0 0.4em rgb(0, 225, 255), 0 0 0.8em rgb(0, 225, 255), 0 0 1.6em rgb(0, 255, 255);
@@ -93,8 +96,33 @@ p {
   width: 1px;
   height: 1px;
   overflow: hidden;
+  margin: -1px;
+  padding: 0;
+  border: 0;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* ---------- Lien d'évitement ---------- */
+
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.5em 1em;
+  border-radius: 3em;
+  background-color: var(--pink-button);
+  color: #fff;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+main:focus {
+  outline: none;
 }
 
 /* ---------- Bouton rose ---------- */
@@ -102,7 +130,7 @@ p {
 .button-design {
   display: inline-block;
   border-radius: 3em;
-  background-color: var(--pink);
+  background-color: var(--pink-button);
   border: none;
   color: #fff;
   white-space: nowrap;
@@ -114,7 +142,7 @@ p {
 }
 
 .button-design:hover {
-  background-color: var(--pink-hover);
+  background-color: var(--pink-button-hover);
   color: #fff;
 }
 
@@ -414,11 +442,9 @@ p {
     border-radius 0.8s ease-out,
     background-color 0.3s;
   cursor: default;
-  outline: none;
 }
 
-.principles li:hover,
-.principles li:focus-visible {
+.principles li:hover {
   background-color: var(--surface);
   border-radius: 2em;
 }
@@ -466,7 +492,7 @@ p {
     filter: grayscale(100%) brightness(50%);
   }
   .toolbox li:not(.on) p {
-    color: #595b63;
+    color: #80828a;
   }
 }
 
@@ -780,7 +806,28 @@ p {
     width: 10em;
   }
 
-  .nav-links,
+  /* Les liens passent sur une seconde ligne au lieu de disparaître */
+  /* Hauteur de la nav sur deux lignes, pour que les ancres ne passent pas dessous */
+  :root {
+    --nav-height: 8rem;
+  }
+
+  .site-nav {
+    row-gap: 0.5rem;
+  }
+
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+
+  .nav-links a {
+    display: inline-block;
+    padding: 0.25rem 0;
+  }
+
   .nav-cta {
     display: none;
   }
@@ -949,6 +996,8 @@ p {
   *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0s !important;
+    /* Sans ça, les animations infinies (néons) tourneraient à chaque image */
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

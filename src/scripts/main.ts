@@ -49,9 +49,7 @@ document.querySelectorAll<HTMLLIElement>('.principles li').forEach((li) => {
   const on = () => toolItems.forEach((tool, i) => tool.classList.toggle('on', lights.includes(i)));
   const off = () => toolItems.forEach((tool) => tool.classList.remove('on'));
   li.addEventListener('mouseenter', on);
-  li.addEventListener('focus', on);
   li.addEventListener('mouseleave', off);
-  li.addEventListener('blur', off);
 });
 
 // ---- Formulaire d'inscription (Mailchimp via /api/subscribe) ----
@@ -61,10 +59,18 @@ if (form) {
   const notification = form.querySelector<HTMLParagraphElement>('.notification')!;
   const button = form.querySelector<HTMLButtonElement>('button')!;
 
+  const input = form.querySelector<HTMLInputElement>('input')!;
+
   const show = (key: string) => {
-    notification.textContent = messages[key] ?? messages.server_error;
-    notification.className = `notification ${key === 'success' || key === 'already_member' ? 'success' : 'failure'}`;
-    notification.hidden = false;
+    const ok = key === 'success' || key === 'already_member';
+    notification.className = `notification ${ok ? 'success' : 'failure'}`;
+    if (ok) input.removeAttribute('aria-invalid');
+    else input.setAttribute('aria-invalid', 'true');
+    // On vide puis on remplit au tick suivant : un même message répété est ainsi ré-annoncé.
+    notification.textContent = '';
+    setTimeout(() => {
+      notification.textContent = messages[key] ?? messages.server_error;
+    }, 100);
   };
 
   form.addEventListener('submit', async (event) => {
@@ -79,7 +85,7 @@ if (form) {
       });
       const { status } = (await res.json()) as { status: string };
       show(status);
-      if (status === 'success' || status === 'already_member') form.querySelector('input')!.value = '';
+      if (status === 'success' || status === 'already_member') input.value = '';
     } catch {
       show('server_error');
     } finally {

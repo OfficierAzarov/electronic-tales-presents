@@ -24,6 +24,12 @@ const toolbox = ['tea.png', 'chatcolor.png', 'learning.png', 'gameboy.png'].map(
   text: t.concept.toolbox[i],
 }));
 
+// Textes d'accessibilité (non affichés), fixés dans le code.
+const a11y = {
+  fr: { email: 'Adresse email', relatedTools: 'Outils associés :' },
+  en: { email: 'Email address', relatedTools: 'Related tools:' },
+}[lang];
+
 const description =
   lang === 'fr'
     ? "Electronic Tales est une communauté d'apprentissage pour les devs qui n'ont pas de diplôme d'ingé, ne démontent pas des ordis tous les week-ends et n'ont pas commencé à coder à 5 ans."
@@ -34,7 +40,7 @@ const description =
   <Nav lang={lang} t={t.nav} />
   <div class="skyline"><img src="/images/eltaskyline.svg" alt="" aria-hidden="true" /></div>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Présentation -->
     <section id="presentation" class="section">
       <h1>{t.presentation.title}</h1>
@@ -90,12 +96,18 @@ const description =
           <ul>
             {
               principles.map((p) => (
-                <li data-lights={p.lights.join(',')} tabindex="0" data-reveal>
+                <li data-lights={p.lights.join(',')} data-reveal>
                   <picture>
                     <source media="(max-width: 768px)" srcset={`/images/icons/${p.mobile}.svg`} />
                     <img src={`/images/icons/${p.icon}.svg`} alt="" width="48" height="48" />
                   </picture>
-                  <p>{p.text}</p>
+                  <p>
+                    {p.text}
+                    {/* Le lien principe -> outils, visuel au survol, est donné en texte aux lecteurs d'écran */}
+                    <span class="visually-hidden">
+                      {a11y.relatedTools} {p.lights.map((i) => toolbox[i].text).join(' ; ')}
+                    </span>
+                  </p>
                 </li>
               ))
             }
@@ -153,10 +165,19 @@ const description =
         action="/api/subscribe"
         method="post"
       >
-        <label for="email" class="visually-hidden">Email</label>
-        <input type="email" id="email" name="email" required placeholder={t.signup.placeholder} autocomplete="email" />
+        <label for="email" class="visually-hidden">{a11y.email}</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          placeholder={t.signup.placeholder}
+          autocomplete="email"
+          aria-describedby="signup-notification"
+        />
         <button type="submit" class="button-design">{t.signup.button}</button>
-        <p class="notification" role="status" aria-live="polite" hidden></p>
+        <!-- Toujours présent (vide) pour que les lecteurs d'écran annoncent son contenu -->
+        <p id="signup-notification" class="notification" role="status" aria-live="polite"></p>
       </form>
       <p class="wait-a-minute"><a href="#signup-steps">{t.signup.wait_a_minute}</a></p>
 
@@ -169,7 +190,11 @@ const description =
               {i === t.signup.steps.length - 1 && (
                 <div class="step-final">
                   <p set:html={mdi(t.signup.gratitude)} />
-                  <img src="/images/grateful.gif" alt="" loading="lazy" />
+                  <picture>
+                    {/* Image fixe si l'utilisateur·rice a demandé moins d'animations */}
+                    <source media="(prefers-reduced-motion: reduce)" srcset="/images/grateful-still.png" />
+                    <img src="/images/grateful.gif" alt="" loading="lazy" />
+                  </picture>
                   <p>{t.signup.question}</p>
                   <p set:html={mdi(t.signup.back_to_form)} />
                 </div>
